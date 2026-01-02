@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data & Models
+data/raw/*
+!data/raw/.gitkeep
+data/features/*
+!data/features/.gitkeep
+models/*.pkl
+models/*.h5
+models/*.joblib
+!models/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+
+# Node (for dashboard)
+node_modules/
+.npm/
+package-lock.json
+yarn.lock
+
+# Build artifacts
+dist/
+build/
+*.wasm

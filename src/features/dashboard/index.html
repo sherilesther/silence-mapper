@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silence Mapper - Cognitive Load Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🗺️ Silence Mapper</h1>
+                <p class="tagline">Audio Anomaly Detection for Urban Mental Health</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Upload Section -->
+            <section class="card upload-section">
+                <h2>Analyze Ambient Sound</h2>
+                <p class="description">Upload an audio file (WAV, MP3, max 60 seconds) to analyze its cognitive load impact.</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".wav,.mp3,.flac,.ogg" hidden>
+                    <div class="upload-content">
+                        <span class="upload-icon">🎵</span>
+                        <p>Click to upload or drag and drop</p>
+                        <small>Supported: WAV, MP3, FLAC, OGG (max 60s)</small>
+                    </div>
+                </div>
+
+                <div class="context-controls">
+                    <div class="control-group">
+                        <label for="hour">Hour of Day</label>
+                        <input type="number" id="hour" min="0" max="23" value="12">
+                    </div>
+                    <div class="control-group">
+                        <label for="location">Location Type</label>
+                        <select id="location">
+                            <option value="outdoor">Outdoor</option>
+                            <option value="indoor">Indoor</option>
+                            <option value="transit">Transit</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="sensitivity">Noise Sensitivity</label>
+                        <select id="sensitivity">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="analyzeBtn" disabled>
+                    Analyze Sound
+                </button>
+
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing audio...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="score-value" id="scoreValue">0.0</div>
+                        <div class="score-label">Cognitive Load</div>
+                    </div>
+                    <div class="score-info">
+                        <div class="info-item">
+                            <span class="info-label">Confidence:</span>
+                            <span class="info-value" id="confidence">±0.0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Anomaly:</span>
+                            <span class="info-value" id="anomaly">No</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Model:</span>
+                            <span class="info-value" id="modelVersion">v1.0.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="factors-section">
+                    <h3>Top Contributing Factors</h3>
+                    <div class="factors-list" id="factorsList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="interpretation">
+                    <h3>Interpretation</h3>
+                    <p id="interpretationText"></p>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="card info-section">
+                <h2>How It Works</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="info-icon">🎤</span>
+                        <h3>Feature Extraction</h3>
+                        <p>Analyzes 47 acoustic features including MFCCs, spectral content, temporal patterns, and sound sources.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🧠</span>
+                        <h3>ML Prediction</h3>
+                        <p>XGBoost model predicts cognitive load (0-10 scale) based on how sounds affect mental wellbeing.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🔒</span>
+                        <h3>Privacy First</h3>
+                        <p>Raw audio is never stored. Only mathematical features are analyzed and saved.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Silence Mapper MVP | Audio Anomaly Detection for Urban Mental Health</p>
+            <p><a href="http://localhost:8000/docs" target="_blank">API Documentation</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

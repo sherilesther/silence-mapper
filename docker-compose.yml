@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with PostGIS
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: silence_mapper_db
+    environment:
+      POSTGRES_USER: silence_user
+      POSTGRES_PASSWORD: silence_pass
+      POSTGRES_DB: silence_mapper
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U silence_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis (for future task queue)
+  redis:
+    image: redis:7-alpine
+    container_name: silence_mapper_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # FastAPI application
+  api:
+    build: .
+    container_name: silence_mapper_api
+    command: uvicorn src.app:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://silence_user:silence_pass@db:5432/silence_mapper
+      - REDIS_URL=redis://redis:6379/0
+      - ENVIRONMENT=development
+    volumes:
+      - .:/app
+      - ./models:/app/models
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
